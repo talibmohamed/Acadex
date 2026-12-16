@@ -2,7 +2,7 @@
 
 Planning baseline: December 16, 2026. Working submission deadline: **January 17, 2027, 23:59**, with **January 20, 2027** defense (Europe/Paris planning basis; confirm official arrangements). There are two student developers. This is a preliminary sequencing proposal, not an approved allocation of individual responsibilities or a promise that all scope is feasible in the available time.
 
-All 39 accepted use cases remain in scope. Implementation and tests are pending. Documentation completion is not application completion. The next task after this initialization is joint design and validation of the complete Class Diagram.
+All 39 accepted use cases remain in scope. Implementation and tests are pending. Documentation completion is not application completion. The approved [Class Diagram source](../uml/class-diagram.puml) ([SVG](../uml/class-diagram.svg)) and [ERD source](../database/erd.puml) ([SVG](../database/erd.svg)) are now recorded alongside the unchanged [Use Case Diagram source](../uml/use-case-diagram.puml) ([SVG](../uml/use-case-diagram.svg)). All three passed PlantUML validation; see [rendering details](../uml/README.md) and [consistency notes](../database/README.md). No schema or application implementation is included in this documentation step.
 
 ## Ordered work and proposed time windows
 
@@ -10,11 +10,11 @@ Rows preserve the proposed development order. Windows are planning estimates, wi
 
 | Order | Work | Proposed window | Exit evidence / current status |
 | --- | --- | --- | --- |
-| 1 | Repository initialization | Dec 16 | Initial structure and documentation; this task. |
+| 1 | Repository initialization | Dec 16 | Initial structure and documentation recorded. |
 | 2 | Functional requirements | Dec 16 | All 39 baseline requirements and traceability documented; implementation pending. |
-| 3 | Class Diagram design | Dec 17–18 | Jointly reviewed complete Class Diagram; pending, next task. |
-| 4 | Database conceptual model | Dec 18–19 | Reviewed entities, relationships and private/shared boundaries; pending. |
-| 5 | PostgreSQL and Room schema design | Dec 19–20 | Reviewed schemas and draft sync/authorization contracts; pending. |
+| 3 | Class Diagram design | Dec 17–18 | Approved source recorded and PlantUML validation/SVG export complete; consistency questions documented. |
+| 4 | Database conceptual model | Dec 18–19 | Approved ERD recorded and PlantUML validation/SVG export complete; consistency questions documented. |
+| 5 | PostgreSQL and Room schema design | Dec 19–20 | Detailed schema, constraints and sync/authorization contracts still pending; approved ERD is the design baseline. |
 | 6 | Component and deployment diagrams | Dec 20 | Reviewed architecture diagrams; pending. |
 | 7 | Sequence diagrams | Dec 20–21 | Reviewed critical online/offline and AI flows; pending. |
 | 8 | Early local LLM feasibility benchmark | Dec 21–22 | Measured candidate runtime/model results on available devices; pending. |

@@ -1,2 +1,4 @@
 # Preserve the accepted PlantUML baseline byte-for-byte, including line endings.
 docs/uml/use-case-diagram.puml -text
+docs/uml/class-diagram.puml -text
+docs/database/erd.puml -text

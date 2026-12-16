@@ -2,7 +2,7 @@
 
 Acadex is an intelligent, offline-first academic workspace for students, with an on-device AI assistant. It brings calendars, course documents, notes, assessments, grades, study resources and collaborative projects into one native Android application.
 
-**Status: design and specification phase.** The project has been approved for ISEP's **II.3510 — Mobile Development in Android** module. This repository currently contains documentation and the accepted use case baseline v1.0. Android modules, databases, synchronization and AI inference have not been implemented. There are no installation instructions or verified test or performance results yet.
+**Status: design and specification phase.** The project has been approved for ISEP's **II.3510 — Mobile Development in Android** module. This repository contains documentation, the accepted use case baseline v1.0, and the approved Class Diagram and Entity Relationship Diagram (ERD). All three diagrams have been validated with PlantUML and exported to SVG for the academic report. Android modules, databases, synchronization and AI inference have not been implemented. There are no installation instructions or verified application test or performance results yet.
 
 ## Objectives and functionality
 
@@ -49,11 +49,17 @@ See the [architecture overview](docs/architecture/overview.md) and [non-function
 │   ├── uml/
 │   │   ├── README.md
 │   │   ├── use-case-diagram.puml
+│   │   ├── use-case-diagram.svg
+│   │   ├── class-diagram.puml
+│   │   ├── class-diagram.svg
 │   │   ├── sequence/README.md
 │   │   ├── activity/README.md
 │   │   └── state/README.md
 │   ├── architecture/overview.md
-│   ├── database/README.md
+│   ├── database/
+│   │   ├── README.md
+│   │   ├── erd.puml
+│   │   └── erd.svg
 │   ├── decisions/0001-initial-technical-decisions.md
 │   ├── testing/README.md
 │   └── project/
@@ -65,8 +71,11 @@ See the [architecture overview](docs/architecture/overview.md) and [non-function
 ```
 
 - [Functional requirements: all 39 accepted use cases](docs/requirements/functional-requirements.md)
-- [Accepted PlantUML use case source](docs/uml/use-case-diagram.puml) and [UML status](docs/uml/README.md)
-- [Database design scope](docs/database/README.md)
+- Use Case Diagram: [PlantUML source](docs/uml/use-case-diagram.puml) · [SVG](docs/uml/use-case-diagram.svg)
+- Class Diagram: [PlantUML source](docs/uml/class-diagram.puml) · [SVG](docs/uml/class-diagram.svg)
+- Entity Relationship Diagram: [PlantUML source](docs/database/erd.puml) · [SVG](docs/database/erd.svg)
+- [UML validation and rendering](docs/uml/README.md)
+- [Database design and diagram consistency notes](docs/database/README.md)
 - [Testing strategy](docs/testing/README.md)
 - [Requirements traceability](docs/project/requirements-traceability.md)
 - [Development roadmap and academic milestones](docs/project/roadmap.md)
@@ -77,4 +86,4 @@ The project must demonstrate Kotlin/Compose, local and remote databases, offline
 
 Working submission deadline: **January 17, 2027, at 23:59** (Europe/Paris planning basis). Defense: **January 20, 2027**. Confirm official submission arrangements with the module instructions. Deliverables: functional and technical specifications reports, UML diagrams, APK, source code, tests, README and PDF presentation. Submission archive: `II3510_EOMP2627_name1_name2.zip`; replace placeholders with the actual team names when known.
 
-Use English for code, documentation, commit messages and technical identifiers. Keep the Git workflow straightforward and preserve existing history. Do not commit credentials, Supabase privileged keys, personal academic data or model weights. No open-source license has been selected. The next design task is the complete Class Diagram; it is not part of this initialization.
+Use English for code, documentation, commit messages and technical identifiers. Keep the Git workflow straightforward and preserve existing history. Do not commit credentials, Supabase privileged keys, personal academic data or model weights. No open-source license has been selected. The approved diagrams are preserved as supplied; consistency notes identify questions for later review. Application and database implementation remain pending.

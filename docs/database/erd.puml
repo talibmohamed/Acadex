@@ -1,0 +1,577 @@
+@startuml
+
+title Acadex - Entity Relationship Diagram
+
+top to bottom direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam classFontSize 11
+skinparam classAttributeFontSize 10
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 15
+skinparam ranksep 20
+skinparam padding 3
+skinparam roundcorner 5
+
+hide methods
+hide circle
+
+' ==========================================
+' ACCOUNT MANAGEMENT
+' ==========================================
+
+package "Account Management" #F1F5F9 {
+
+    entity "auth.users" as AuthUsers <<Supabase Auth>> {
+        * id : UUID <<PK>>
+        --
+        * email : TEXT
+    }
+
+    entity profiles <<Room + Supabase>> {
+        * id : UUID <<PK, FK>>
+        --
+        * full_name : TEXT
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+
+    entity user_preferences <<Room only>> {
+        * user_id : UUID <<PK, FK>>
+        --
+        * language : TEXT
+        * theme : TEXT
+    }
+}
+
+' ==========================================
+' ACADEMIC CALENDAR
+' ==========================================
+
+package "Academic Calendar" #EFF6FF {
+
+    entity calendar_events <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * user_id : UUID <<FK>>
+        course_id : UUID <<FK>>
+        * title : TEXT
+        description : TEXT
+        * type : TEXT
+        * start_time : TIMESTAMP
+        * end_time : TIMESTAMP
+        location : TEXT
+        recurrence_rule : TEXT
+        external_uid : TEXT
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+
+    entity reminders <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * event_id : UUID <<FK>>
+        * minutes_before : INTEGER
+        * enabled : BOOLEAN
+        * updated_at : TIMESTAMP
+    }
+}
+
+' ==========================================
+' COURSE WORKSPACES
+' ==========================================
+
+package "Course Workspaces" #F0FDFA {
+
+    entity semesters <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * user_id : UUID <<FK>>
+        * name : TEXT
+        * start_date : DATE
+        * end_date : DATE
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+
+    entity courses <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * semester_id : UUID <<FK>>
+        * name : TEXT
+        code : TEXT
+        professor : TEXT
+        description : TEXT
+        * color : TEXT
+        * coefficient : DECIMAL
+        * archived : BOOLEAN
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+
+    entity documents <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * course_id : UUID <<FK>>
+        * name : TEXT
+        * mime_type : TEXT
+        * file_size : BIGINT
+        folder : TEXT
+        remote_path : TEXT
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+
+    entity notes <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * course_id : UUID <<FK>>
+        * title : TEXT
+        * content : TEXT
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+
+    entity professor_hints <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * course_id : UUID <<FK>>
+        assessment_id : UUID <<FK>>
+        * content : TEXT
+        topic : TEXT
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+
+    entity assessments <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * course_id : UUID <<FK>>
+        event_id : UUID <<FK, UQ>>
+        * title : TEXT
+        * type : TEXT
+        * weight : DECIMAL
+        score : DECIMAL
+        * max_score : DECIMAL
+        assessment_date : DATE
+        topics : TEXT
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+}
+
+' ==========================================
+' AI ASSISTANT AND STUDY TOOLS
+' ==========================================
+
+package "AI Assistant and Study Tools" #F5F3FF {
+
+    entity chat_sessions <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * user_id : UUID <<FK>>
+        course_id : UUID <<FK>>
+        * title : TEXT
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+
+    entity chat_messages <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * session_id : UUID <<FK>>
+        * role : TEXT
+        * content : TEXT
+        citations_json : TEXT
+        * created_at : TIMESTAMP
+    }
+
+    entity summaries <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * course_id : UUID <<FK>>
+        * title : TEXT
+        * content : TEXT
+        * created_at : TIMESTAMP
+    }
+
+    entity summary_sources <<Room only>> {
+        * summary_id : UUID <<PK, FK>>
+        * document_id : UUID <<PK, FK>>
+    }
+
+    entity flashcard_decks <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * course_id : UUID <<FK>>
+        * title : TEXT
+        * created_at : TIMESTAMP
+    }
+
+    entity flashcard_deck_sources <<Room only>> {
+        * deck_id : UUID <<PK, FK>>
+        * document_id : UUID <<PK, FK>>
+    }
+
+    entity flashcards <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * deck_id : UUID <<FK>>
+        * question : TEXT
+        * answer : TEXT
+        * review_count : INTEGER
+        next_review_at : TIMESTAMP
+    }
+
+    entity quizzes <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * course_id : UUID <<FK>>
+        * title : TEXT
+        best_score : DECIMAL
+        * created_at : TIMESTAMP
+    }
+
+    entity quiz_sources <<Room only>> {
+        * quiz_id : UUID <<PK, FK>>
+        * document_id : UUID <<PK, FK>>
+    }
+
+    entity quiz_questions <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * quiz_id : UUID <<FK>>
+        * question : TEXT
+        * type : TEXT
+        options_json : TEXT
+        * correct_answer : TEXT
+        explanation : TEXT
+        * position : INTEGER
+    }
+}
+
+' ==========================================
+' GROUP PROJECTS
+' ==========================================
+
+package "Group Projects" #FFF7ED {
+
+    entity projects <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * created_by : UUID <<FK>>
+        * title : TEXT
+        description : TEXT
+        deadline : DATE
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+
+    entity project_members <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * project_id : UUID <<FK>>
+        * user_id : UUID <<FK>>
+        * role : TEXT
+        * joined_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+        --
+        UNIQUE(project_id, user_id)
+        UNIQUE(project_id, id)
+    }
+
+    entity project_invitations <<Supabase only>> {
+        * id : UUID <<PK>>
+        --
+        * project_id : UUID <<FK>>
+        * created_by : UUID <<FK>>
+        * code_hash : TEXT <<UQ>>
+        * expires_at : TIMESTAMP
+        * revoked : BOOLEAN
+        * created_at : TIMESTAMP
+    }
+
+    entity project_course_links <<Room + Supabase>> {
+        * project_id : UUID <<PK, FK>>
+        * user_id : UUID <<PK, FK>>
+        --
+        * course_id : UUID <<FK>>
+        * updated_at : TIMESTAMP
+    }
+
+    entity project_resources <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * project_id : UUID <<FK>>
+        * created_by : UUID <<FK>>
+        * title : TEXT
+        * type : TEXT
+        content : TEXT
+        remote_path : TEXT
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+
+    entity sprints <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * project_id : UUID <<FK>>
+        * name : TEXT
+        * start_date : DATE
+        * end_date : DATE
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+        --
+        UNIQUE(project_id, id)
+    }
+
+    entity tasks <<Room + Supabase>> {
+        * id : UUID <<PK>>
+        --
+        * project_id : UUID <<FK>>
+        sprint_id : UUID <<FK>>
+        assigned_member_id : UUID <<FK>>
+        * created_by : UUID <<FK>>
+        * title : TEXT
+        description : TEXT
+        * status : TEXT
+        * priority : TEXT
+        due_at : TIMESTAMP
+        * created_at : TIMESTAMP
+        * updated_at : TIMESTAMP
+    }
+}
+
+' ==========================================
+' LOCAL INFRASTRUCTURE
+' ==========================================
+
+package "Local Infrastructure" #F8FAFC {
+
+    entity document_chunks <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * document_id : UUID <<FK>>
+        page_number : INTEGER
+        * chunk_index : INTEGER
+        * content : TEXT
+        --
+        UNIQUE(document_id, chunk_index)
+    }
+
+    entity ai_models <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * name : TEXT
+        * version : TEXT
+        local_path : TEXT
+        * file_size : BIGINT
+        * status : TEXT
+        --
+        UNIQUE(name, version)
+    }
+
+    entity local_files <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * user_id : UUID <<FK>>
+        document_id : UUID <<FK>>
+        resource_id : UUID <<FK>>
+        * local_path : TEXT
+        * file_size : BIGINT
+        checksum : TEXT
+        * status : TEXT
+    }
+
+    entity pending_operations <<Room only>> {
+        * id : UUID <<PK>>
+        --
+        * user_id : UUID <<FK>>
+        * entity_type : TEXT
+        * entity_id : UUID
+        * operation : TEXT
+        payload_json : TEXT
+        * status : TEXT
+        * retry_count : INTEGER
+        last_error : TEXT
+        * created_at : TIMESTAMP
+    }
+}
+
+' ==========================================
+' ACCOUNT RELATIONSHIPS
+' ==========================================
+
+AuthUsers ||--o| profiles : identifies
+
+profiles ||--o| user_preferences : configures
+
+' ==========================================
+' ACADEMIC RELATIONSHIPS
+' ==========================================
+
+profiles ||--o{ semesters : owns
+semesters ||--o{ courses : contains
+
+profiles ||--o{ calendar_events : owns
+courses |o--o{ calendar_events : schedules
+
+calendar_events ||--o{ reminders : triggers
+
+courses ||--o{ documents : contains
+courses ||--o{ notes : contains
+courses ||--o{ professor_hints : contains
+courses ||--o{ assessments : contains
+
+assessments |o--o{ professor_hints : concerns
+
+calendar_events |o--o| assessments : schedules
+
+' ==========================================
+' AI RELATIONSHIPS
+' ==========================================
+
+profiles ||--o{ chat_sessions : owns
+courses |o--o{ chat_sessions : context
+
+chat_sessions ||--o{ chat_messages : contains
+
+courses ||--o{ summaries : contains
+courses ||--o{ flashcard_decks : contains
+courses ||--o{ quizzes : contains
+
+flashcard_decks ||--|{ flashcards : contains
+quizzes ||--|{ quiz_questions : contains
+
+summaries ||--o{ summary_sources
+documents ||--o{ summary_sources
+
+flashcard_decks ||--o{ flashcard_deck_sources
+documents ||--o{ flashcard_deck_sources
+
+quizzes ||--o{ quiz_sources
+documents ||--o{ quiz_sources
+
+' ==========================================
+' PROJECT RELATIONSHIPS
+' ==========================================
+
+profiles ||--o{ projects : creates
+
+profiles ||--o{ project_members : participates
+
+projects ||--|{ project_members : contains
+
+projects ||--o{ project_invitations : contains
+profiles ||--o{ project_invitations : creates
+
+projects ||--o{ project_course_links
+profiles ||--o{ project_course_links
+courses ||--o{ project_course_links
+
+projects ||--o{ project_resources : contains
+profiles ||--o{ project_resources : creates
+
+projects ||--o{ sprints : contains
+projects ||--o{ tasks : contains
+
+profiles ||--o{ tasks : creates
+
+sprints |o--o{ tasks : groups
+
+project_members |o--o{ tasks : assigned
+
+' ==========================================
+' LOCAL INFRASTRUCTURE RELATIONSHIPS
+' ==========================================
+
+documents ||--o{ document_chunks : indexed into
+
+profiles ||--o{ local_files : owns
+
+documents |o--o{ local_files : cached as
+
+project_resources |o--o{ local_files : cached as
+
+profiles ||--o{ pending_operations : owns
+
+' ==========================================
+' VERTICAL LAYOUT CONSTRAINTS
+' ==========================================
+
+AuthUsers -[hidden]down-> profiles
+
+profiles -[hidden]right-> user_preferences
+
+profiles -[hidden]down-> semesters
+profiles -[hidden]down-> calendar_events
+
+semesters -[hidden]down-> courses
+
+calendar_events -[hidden]down-> reminders
+
+calendar_events -[hidden]right-> semesters
+
+courses -[hidden]down-> documents
+
+documents -[hidden]right-> notes
+documents -[hidden]down-> professor_hints
+
+professor_hints -[hidden]right-> assessments
+
+courses -[hidden]down-> chat_sessions
+courses -[hidden]down-> projects
+
+chat_sessions -[hidden]right-> projects
+
+chat_sessions -[hidden]down-> chat_messages
+
+chat_messages -[hidden]down-> summaries
+
+summaries -[hidden]right-> flashcard_decks
+flashcard_decks -[hidden]right-> quizzes
+
+summaries -[hidden]down-> summary_sources
+
+flashcard_decks -[hidden]down-> flashcards
+flashcards -[hidden]down-> flashcard_deck_sources
+
+quizzes -[hidden]down-> quiz_questions
+quiz_questions -[hidden]down-> quiz_sources
+
+projects -[hidden]down-> project_members
+
+project_members -[hidden]right-> project_invitations
+
+project_members -[hidden]down-> project_resources
+
+project_resources -[hidden]right-> project_course_links
+
+project_resources -[hidden]down-> sprints
+
+sprints -[hidden]down-> tasks
+
+tasks -[hidden]down-> pending_operations
+
+document_chunks -[hidden]right-> local_files
+
+local_files -[hidden]right-> pending_operations
+
+document_chunks -[hidden]down-> ai_models
+
+legend bottom
+    |= Notation |= Meaning |
+    | PK | Primary Key |
+    | FK | Foreign Key |
+    | UQ | Unique Constraint |
+    | * | Required Attribute |
+    | Room + Supabase | Synchronized Data |
+    | Room only | Local Data |
+    | Supabase only | Remote Data |
+endlegend
+
+@enduml

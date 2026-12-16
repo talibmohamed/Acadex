@@ -1,0 +1,892 @@
+@startuml
+ 
+title Acadex - Class Diagram
+ 
+top to bottom direction
+ 
+skinparam shadowing false
+
+skinparam packageStyle rectangle
+
+skinparam classAttributeIconSize 0
+
+skinparam defaultFontName Arial
+
+skinparam defaultFontSize 11
+
+skinparam classFontSize 11
+
+skinparam classAttributeFontSize 10
+
+skinparam classMethodFontSize 10
+
+skinparam nodesep 15
+
+skinparam ranksep 20
+
+skinparam padding 3
+
+skinparam dpi 150
+
+skinparam linetype ortho
+
+skinparam roundcorner 5
+ 
+hide empty members
+ 
+' ==========================================
+
+' ACCOUNT MANAGEMENT
+
+' ==========================================
+ 
+package "Account Management" #F1F5F9 {
+ 
+    class User {
+
+        - id: UUID
+
+        - fullName: String
+
+        - email: String
+
+        --
+
+        + updateProfile(fullName: String)
+
+    }
+ 
+    class UserPreferences {
+
+        - language: Language
+
+        - theme: Theme
+
+        --
+
+        + changeLanguage(language: Language)
+
+        + changeTheme(theme: Theme)
+
+    }
+ 
+    enum Language {
+
+        ENGLISH
+
+        FRENCH
+
+        SPANISH
+
+    }
+ 
+    enum Theme {
+
+        LIGHT
+
+        DARK
+
+        SYSTEM
+
+    }
+
+}
+ 
+' ==========================================
+
+' ACADEMIC CALENDAR
+
+' ==========================================
+ 
+package "Academic Calendar" #EFF6FF {
+ 
+    class CalendarEvent {
+
+        - id: UUID
+
+        - title: String
+
+        - description: String?
+
+        - type: EventType
+
+        - startTime: DateTime
+
+        - endTime: DateTime
+
+        - location: String?
+
+        - recurrenceRule: String?
+
+        --
+
+        + isValid(): Boolean
+
+        + overlaps(other: CalendarEvent): Boolean
+
+    }
+ 
+    class Reminder {
+
+        - id: UUID
+
+        - minutesBefore: Int
+
+        - enabled: Boolean
+
+        --
+
+        + calculateTriggerTime(): DateTime
+
+    }
+ 
+    enum EventType {
+
+        LECTURE
+
+        TUTORIAL
+
+        LABORATORY
+
+        EXAM
+
+        QUIZ
+
+        ASSIGNMENT
+
+        PROJECT_DEADLINE
+
+        PRESENTATION
+
+        STUDY_SESSION
+
+        PERSONAL
+
+    }
+
+}
+ 
+' ==========================================
+
+' COURSE WORKSPACES
+
+' ==========================================
+ 
+package "Course Workspaces" #F0FDFA {
+ 
+    class Semester {
+
+        - id: UUID
+
+        - name: String
+
+        - startDate: Date
+
+        - endDate: Date
+
+    }
+ 
+    class Course {
+
+        - id: UUID
+
+        - name: String
+
+        - code: String?
+
+        - professor: String?
+
+        - description: String?
+
+        - color: String
+
+        - coefficient: Double
+
+        - archived: Boolean
+
+        --
+
+        + calculateAverage(): Double?
+
+        + simulateGrade(target: Double): Double?
+
+        + archive()
+
+    }
+ 
+    class Document {
+
+        - id: UUID
+
+        - name: String
+
+        - mimeType: String
+
+        - fileSize: Long
+
+        - folder: String?
+
+        - remotePath: String?
+
+        - createdAt: DateTime
+
+        - updatedAt: DateTime
+
+    }
+ 
+    class Note {
+
+        - id: UUID
+
+        - title: String
+
+        - content: String
+
+        - createdAt: DateTime
+
+        - updatedAt: DateTime
+
+    }
+ 
+    class ProfessorHint {
+
+        - id: UUID
+
+        - content: String
+
+        - topic: String?
+
+        - createdAt: DateTime
+
+    }
+ 
+    class Assessment {
+
+        - id: UUID
+
+        - title: String
+
+        - type: AssessmentType
+
+        - weight: Double
+
+        - score: Double?
+
+        - maxScore: Double
+
+        - date: Date?
+
+        - topics: String?
+
+        --
+
+        + isGraded(): Boolean
+
+        + getWeightedScore(): Double?
+
+    }
+ 
+    enum AssessmentType {
+
+        QUIZ
+
+        LABORATORY
+
+        ASSIGNMENT
+
+        MIDTERM
+
+        FINAL_EXAM
+
+        PROJECT
+
+        PRESENTATION
+
+        PARTICIPATION
+
+        OTHER
+
+    }
+
+}
+ 
+' ==========================================
+
+' AI ASSISTANT AND STUDY TOOLS
+
+' ==========================================
+ 
+package "AI Assistant and Study Tools" #F5F3FF {
+ 
+    class AIAssistant <<service>> {
+
+        + ask(question: String): String
+
+        + queryAcademicData(question: String): String
+
+        + retrievePassages(question: String): List<DocumentChunk>
+
+        + generateSummary(documents: List<Document>): Summary
+
+        + generateFlashcards(documents: List<Document>): FlashcardDeck
+
+        + generateQuiz(documents: List<Document>): Quiz
+
+    }
+ 
+    class AIModel <<local>> {
+
+        - name: String
+
+        - version: String
+
+        - localPath: String?
+
+        - fileSize: Long
+
+        - status: ModelStatus
+
+        --
+
+        + download()
+
+        + load()
+
+        + unload()
+
+        + delete()
+
+    }
+ 
+    class DocumentChunk <<local>> {
+
+        - id: UUID
+
+        - pageNumber: Int?
+
+        - chunkIndex: Int
+
+        - content: String
+
+    }
+ 
+    class ChatSession {
+
+        - id: UUID
+
+        - title: String
+
+        - createdAt: DateTime
+
+    }
+ 
+    class ChatMessage {
+
+        - id: UUID
+
+        - role: MessageRole
+
+        - content: String
+
+        - createdAt: DateTime
+
+    }
+ 
+    class Summary {
+
+        - id: UUID
+
+        - title: String
+
+        - content: String
+
+        - createdAt: DateTime
+
+    }
+ 
+    class FlashcardDeck {
+
+        - id: UUID
+
+        - title: String
+
+        - createdAt: DateTime
+
+    }
+ 
+    class Flashcard {
+
+        - id: UUID
+
+        - question: String
+
+        - answer: String
+
+        - reviewCount: Int
+
+        - nextReviewAt: DateTime?
+
+        --
+
+        + review(known: Boolean)
+
+    }
+ 
+    class Quiz {
+
+        - id: UUID
+
+        - title: String
+
+        - bestScore: Double?
+
+        - createdAt: DateTime
+
+        --
+
+        + calculateScore(answers: List<String>): Double
+
+    }
+ 
+    class QuizQuestion {
+
+        - id: UUID
+
+        - question: String
+
+        - type: QuestionType
+
+        - options: List<String>
+
+        - correctAnswer: String
+
+        - explanation: String
+
+        --
+
+        + checkAnswer(answer: String): Boolean
+
+    }
+ 
+    enum ModelStatus {
+
+        NOT_INSTALLED
+
+        DOWNLOADING
+
+        INSTALLED
+
+        LOADED
+
+        ERROR
+
+    }
+ 
+    enum MessageRole {
+
+        USER
+
+        ASSISTANT
+
+    }
+ 
+    enum QuestionType {
+
+        MULTIPLE_CHOICE
+
+        SHORT_ANSWER
+
+    }
+
+}
+ 
+' ==========================================
+
+' GROUP PROJECTS
+
+' ==========================================
+ 
+package "Group Projects" #FFF7ED {
+ 
+    class Project {
+
+        - id: UUID
+
+        - title: String
+
+        - description: String?
+
+        - deadline: Date?
+
+        - createdAt: DateTime
+
+        --
+
+        + calculateProgress(): Double
+
+    }
+ 
+    class ProjectMember {
+
+        - id: UUID
+
+        - role: ProjectRole
+
+        - joinedAt: DateTime
+
+    }
+ 
+    class ProjectInvitation {
+
+        - id: UUID
+
+        - codeHash: String
+
+        - expiresAt: DateTime
+
+        - revoked: Boolean
+
+        --
+
+        + isValid(): Boolean
+
+    }
+ 
+    class ProjectResource {
+
+        - id: UUID
+
+        - title: String
+
+        - type: ResourceType
+
+        - content: String?
+
+        - remotePath: String?
+
+        - createdAt: DateTime
+
+    }
+ 
+    class Sprint {
+
+        - id: UUID
+
+        - name: String
+
+        - startDate: Date
+
+        - endDate: Date
+
+    }
+ 
+    class Task {
+
+        - id: UUID
+
+        - title: String
+
+        - description: String?
+
+        - status: TaskStatus
+
+        - priority: Priority
+
+        - dueAt: DateTime?
+
+        - createdAt: DateTime
+
+        --
+
+        + changeStatus(status: TaskStatus)
+
+        + assignTo(member: ProjectMember)
+
+    }
+ 
+    enum ProjectRole {
+
+        OWNER
+
+        MEMBER
+
+    }
+ 
+    enum TaskStatus {
+
+        TODO
+
+        IN_PROGRESS
+
+        IN_REVIEW
+
+        DONE
+
+    }
+ 
+    enum Priority {
+
+        LOW
+
+        MEDIUM
+
+        HIGH
+
+    }
+ 
+    enum ResourceType {
+
+        DOCUMENT
+
+        LINK
+
+        NOTE
+
+        GUIDELINE
+
+    }
+
+}
+ 
+' ==========================================
+
+' ACCOUNT RELATIONSHIPS
+
+' ==========================================
+ 
+User "1" *-- "1" UserPreferences
+ 
+UserPreferences ..> Language
+
+UserPreferences ..> Theme
+ 
+' ==========================================
+
+' ACADEMIC RELATIONSHIPS
+
+' ==========================================
+ 
+User "1" -- "0..*" Semester : owns
+
+Semester "1" *-- "0..*" Course : contains
+ 
+User "1" -- "0..*" CalendarEvent : owns
+
+Course "0..1" -- "0..*" CalendarEvent : schedules
+ 
+CalendarEvent "1" *-- "0..*" Reminder
+
+CalendarEvent ..> EventType
+ 
+Course "1" *-- "0..*" Document
+
+Course "1" *-- "0..*" Note
+
+Course "1" *-- "0..*" ProfessorHint
+
+Course "1" *-- "0..*" Assessment
+ 
+Assessment ..> AssessmentType
+
+Assessment "0..1" -- "0..*" ProfessorHint
+
+Assessment "0..1" -- "0..1" CalendarEvent
+ 
+' ==========================================
+
+' AI RELATIONSHIPS
+
+' ==========================================
+ 
+Document "1" *-- "0..*" DocumentChunk
+ 
+User "1" -- "0..*" ChatSession
+
+Course "0..1" -- "0..*" ChatSession
+
+ChatSession "1" *-- "0..*" ChatMessage
+ 
+ChatMessage ..> MessageRole
+
+AIModel ..> ModelStatus
+ 
+AIAssistant ..> AIModel : uses
+
+AIAssistant ..> ChatSession : manages
+
+AIAssistant ..> CalendarEvent : queries
+
+AIAssistant ..> Course : queries
+
+AIAssistant ..> Assessment : queries
+
+AIAssistant ..> ProfessorHint : retrieves
+
+AIAssistant ..> DocumentChunk : retrieves
+
+AIAssistant ..> Task : queries
+ 
+' ==========================================
+
+' STUDY MATERIAL RELATIONSHIPS
+
+' ==========================================
+ 
+Course "1" *-- "0..*" Summary
+
+Course "1" *-- "0..*" FlashcardDeck
+
+Course "1" *-- "0..*" Quiz
+ 
+FlashcardDeck "1" *-- "1..*" Flashcard
+
+Quiz "1" *-- "1..*" QuizQuestion
+ 
+QuizQuestion ..> QuestionType
+ 
+Document "0..*" -- "0..*" Summary : source
+
+Document "0..*" -- "0..*" FlashcardDeck : source
+
+Document "0..*" -- "0..*" Quiz : source
+ 
+AIAssistant ..> Summary : generates
+
+AIAssistant ..> FlashcardDeck : generates
+
+AIAssistant ..> Quiz : generates
+ 
+' ==========================================
+
+' PROJECT RELATIONSHIPS
+
+' ==========================================
+ 
+User "1" -- "0..*" Project : creates
+
+User "1" -- "0..*" ProjectMember
+ 
+Course "0..1" -- "0..*" Project
+ 
+Project "1" *-- "1..*" ProjectMember
+
+Project "1" *-- "0..*" ProjectInvitation
+
+Project "1" *-- "0..*" ProjectResource
+
+Project "1" *-- "0..*" Sprint
+
+Project "1" *-- "0..*" Task
+ 
+Sprint "0..1" -- "0..*" Task
+ 
+ProjectMember "0..1" -- "0..*" Task : assigned to
+ 
+ProjectMember ..> ProjectRole
+
+Task ..> TaskStatus
+
+Task ..> Priority
+
+ProjectResource ..> ResourceType
+ 
+' ==========================================
+
+' VERTICAL LAYOUT CONSTRAINTS
+
+' ==========================================
+ 
+' Account Management
+ 
+User -[hidden]right-> UserPreferences
+
+UserPreferences -[hidden]down-> Language
+
+Language -[hidden]right-> Theme
+ 
+' Academic Calendar
+ 
+CalendarEvent -[hidden]down-> Reminder
+
+Reminder -[hidden]right-> EventType
+ 
+' Course Workspaces
+ 
+Semester -[hidden]down-> Course
+ 
+Course -[hidden]down-> Document
+ 
+Document -[hidden]right-> Note
+
+Document -[hidden]down-> ProfessorHint
+ 
+Note -[hidden]down-> Assessment
+ 
+ProfessorHint -[hidden]right-> Assessment
+ 
+Assessment -[hidden]down-> AssessmentType
+ 
+' AI Assistant
+ 
+AIAssistant -[hidden]right-> AIModel
+ 
+AIAssistant -[hidden]down-> ChatSession
+ 
+ChatSession -[hidden]right-> ChatMessage
+
+ChatSession -[hidden]down-> DocumentChunk
+ 
+AIModel -[hidden]down-> ModelStatus
+
+ChatMessage -[hidden]down-> MessageRole
+ 
+' Study Tools
+ 
+DocumentChunk -[hidden]down-> Summary
+ 
+Summary -[hidden]right-> FlashcardDeck
+
+FlashcardDeck -[hidden]right-> Quiz
+ 
+FlashcardDeck -[hidden]down-> Flashcard
+
+Quiz -[hidden]down-> QuizQuestion
+ 
+QuizQuestion -[hidden]down-> QuestionType
+ 
+' Group Projects
+ 
+Project -[hidden]down-> ProjectMember
+ 
+ProjectMember -[hidden]right-> ProjectInvitation
+
+ProjectMember -[hidden]down-> Sprint
+ 
+Sprint -[hidden]right-> ProjectResource
+
+Sprint -[hidden]down-> Task
+ 
+ProjectMember -[hidden]down-> ProjectRole
+ 
+Task -[hidden]down-> TaskStatus
+
+TaskStatus -[hidden]right-> Priority
+ 
+ProjectResource -[hidden]down-> ResourceType
+ 
+' Overall vertical arrangement
+ 
+User -[hidden]down-> Semester
+
+User -[hidden]down-> CalendarEvent
+ 
+CalendarEvent -[hidden]right-> Semester
+ 
+Course -[hidden]down-> AIAssistant
+
+Course -[hidden]down-> Project
+ 
+AIAssistant -[hidden]right-> Project
+ 
+@enduml
+ 

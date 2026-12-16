@@ -1,6 +1,6 @@
 # Architecture overview
 
-Status: agreed high-level direction; no application modules, schemas or synchronization implementation exist. See the [decision record](../decisions/0001-initial-technical-decisions.md), [functional requirements](../requirements/functional-requirements.md) and [non-functional requirements](../requirements/non-functional-requirements.md).
+Status: agreed high-level direction with an approved [Class Diagram](../uml/class-diagram.puml) and [ERD](../database/erd.puml); no application modules, implemented schemas or synchronization implementation exist. See the [decision record](../decisions/0001-initial-technical-decisions.md), [functional requirements](../requirements/functional-requirements.md) and [non-functional requirements](../requirements/non-functional-requirements.md).
 
 ```text
 Android Application
@@ -68,7 +68,7 @@ Technical validation and team approval are required before final selection of:
 - Document formats, extraction libraries, local indexing/retrieval method and resource limits.
 - Dependency versions, Android API levels and supported device matrix.
 - Synchronization protocol, conflict/deletion policy, transfer lifecycle and background execution strategy.
-- Domain/Class Diagram, conceptual data model, PostgreSQL/Room schemas and RLS/Storage policy details.
+- Resolution of [consistency questions in the approved Class Diagram and ERD](../database/README.md), followed by detailed PostgreSQL/Room constraints and RLS/Storage policy design.
 - University timetable provider and compatibility; ICS/iCalendar is a proposal only.
 - Session/cache policy, membership revocation, storage retention and detailed AI tool permissions.
 
