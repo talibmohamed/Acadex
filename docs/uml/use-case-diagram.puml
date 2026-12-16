@@ -1,0 +1,132 @@
+@startuml
+title Intelligent Academic Workspace - Use Case Diagram
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor Student
+actor "Project Member" as Member
+actor "Project Owner" as Owner
+actor "Supabase" as Supabase <<External System>>
+actor "University Calendar Provider" as CalendarProvider <<External System>>
+
+Member --|> Student
+Owner --|> Member
+
+rectangle "Intelligent Academic Workspace" {
+
+    package "Account Management" {
+        usecase "Register" as UC_Register
+        usecase "Log In" as UC_Login
+        usecase "Log Out" as UC_Logout
+        usecase "Manage Profile" as UC_Profile
+        usecase "Change Language and Theme" as UC_Settings
+    }
+
+    package "Academic Calendar" {
+        usecase "View Calendar" as UC_ViewCalendar
+        usecase "Manage Calendar Events" as UC_Events
+        usecase "Import University Timetable" as UC_Import
+        usecase "Configure Reminders" as UC_Reminders
+        usecase "Check Availability" as UC_Availability
+    }
+
+    package "Course Workspaces" {
+        usecase "Manage Courses" as UC_Courses
+        usecase "Access Course Workspace" as UC_Workspace
+        usecase "Manage Documents" as UC_Documents
+        usecase "Download Documents" as UC_Download
+        usecase "Manage Notes" as UC_Notes
+        usecase "Record Professor Hints" as UC_Hints
+        usecase "Manage Assessments" as UC_Assessments
+        usecase "Calculate Weighted Grades" as UC_Grades
+        usecase "Simulate Target Grade" as UC_Simulation
+    }
+
+    package "AI Assistant" {
+        usecase "Query Academic Data" as UC_Query
+        usecase "Ask About Course Documents" as UC_RAG
+        usecase "Retrieve Relevant Passages" as UC_Retrieve
+        usecase "Generate Summaries" as UC_Summary
+        usecase "Generate Flashcards" as UC_Flashcards
+        usecase "Generate Practice Quizzes" as UC_Quiz
+        usecase "Review Flashcards" as UC_Review
+        usecase "Complete Practice Quiz" as UC_CompleteQuiz
+        usecase "Manage Local AI Model" as UC_Model
+    }
+
+    package "Group Projects" {
+        usecase "Create Project" as UC_CreateProject
+        usecase "Join Project" as UC_JoinProject
+        usecase "View Project Workspace" as UC_ViewProject
+        usecase "Manage Shared Resources" as UC_Resources
+        usecase "Manage Tasks" as UC_Tasks
+        usecase "Assign Tasks" as UC_Assign
+        usecase "Update Task Status" as UC_Status
+        usecase "View Sprint Board" as UC_Board
+        usecase "Invite Members" as UC_Invite
+        usecase "Manage Members" as UC_Members
+    }
+
+    usecase "Synchronize Academic Data" as UC_Sync
+}
+
+Student -- UC_Register
+Student -- UC_Login
+Student -- UC_Logout
+Student -- UC_Profile
+Student -- UC_Settings
+
+Student -- UC_ViewCalendar
+Student -- UC_Events
+Student -- UC_Import
+Student -- UC_Reminders
+Student -- UC_Availability
+
+Student -- UC_Courses
+Student -- UC_Workspace
+Student -- UC_Documents
+Student -- UC_Download
+Student -- UC_Notes
+Student -- UC_Hints
+Student -- UC_Assessments
+Student -- UC_Grades
+Student -- UC_Simulation
+
+Student -- UC_Query
+Student -- UC_RAG
+Student -- UC_Summary
+Student -- UC_Flashcards
+Student -- UC_Quiz
+Student -- UC_Review
+Student -- UC_CompleteQuiz
+Student -- UC_Model
+
+Student -- UC_CreateProject
+Student -- UC_JoinProject
+
+Member -- UC_ViewProject
+Member -- UC_Resources
+Member -- UC_Tasks
+Member -- UC_Assign
+Member -- UC_Status
+Member -- UC_Board
+
+Owner -- UC_Invite
+Owner -- UC_Members
+
+Student -- UC_Sync
+
+UC_RAG ..> UC_Retrieve : <<include>>
+UC_Simulation ..> UC_Grades : <<include>>
+
+Supabase -- UC_Register
+Supabase -- UC_Login
+Supabase -- UC_Logout
+Supabase -- UC_Sync
+Supabase -- UC_Download
+
+CalendarProvider -- UC_Import
+
+@enduml
